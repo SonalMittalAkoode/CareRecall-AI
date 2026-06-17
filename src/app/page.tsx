@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Building2, ClipboardList, Stethoscope } from "lucide-react";
+import { Building2, ClipboardList, ShieldCheck, Stethoscope } from "lucide-react";
 
 const roles = [
   { title: "Clinic Admin Dashboard", description: "Monitor clinic performance, teams, reports, summaries, storage and WhatsApp activity.", href: "/admin/dashboard", icon: Building2 },
   { title: "Receptionist Dashboard", description: "Book appointments, manage waiting queues, WhatsApp requests and reminders.", href: "/receptionist/dashboard", icon: ClipboardList },
   { title: "Doctor Dashboard", description: "Review appointments, start consultations, approve summaries and prepare prescriptions.", href: "/doctor/dashboard", icon: Stethoscope },
+  { title: "Super Admin Dashboard", description: "Manage all clinics, users, subscriptions, platform activity and system-wide analytics.", href: "/super-admin/dashboard", icon: ShieldCheck },
 ];
 
 export default function Home() {
@@ -19,7 +20,7 @@ export default function Home() {
           <h1 className="mt-8 max-w-3xl text-[28px] font-bold text-slate-950 md:text-5xl">Select a dashboard to explore the clinic management flow.</h1>
           <p className="mt-3 max-w-2xl text-base text-slate-600">No login, backend, database or external API is connected. Every screen uses realistic static mock data and temporary frontend interactions.</p>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {roles.map((role) => {
             const Icon = role.icon;
             return (

@@ -1,12 +1,15 @@
 import { Activity, Bell, BookOpen, CalendarDays, ClipboardList, Database, FileText, LayoutDashboard, MessageCircle, Pill, Settings, Stethoscope, Users, UserRound, UserRoundCog, Clock, FolderOpen } from "lucide-react";
+import { superAdminNavigation } from "./super-admin-navigation";
 
 export const roleRoutes = {
+  "super-admin": "/super-admin/dashboard",
   admin: "/admin/dashboard",
   receptionist: "/receptionist/dashboard",
   doctor: "/doctor/dashboard",
 };
 
 export const navigations = {
+  "super-admin": superAdminNavigation,
   admin: [
     { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
     { label: "Appointments", href: "/admin/appointments", icon: CalendarDays, badge: "42" },
