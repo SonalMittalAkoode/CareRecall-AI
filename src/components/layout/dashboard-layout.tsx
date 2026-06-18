@@ -39,7 +39,6 @@ export function DashboardLayout({ role, children }: { role: Role; children: Reac
         {!collapsed && (
           <div>
             <p className="text-base font-bold">CareRecall AI</p>
-            <p className="text-xs text-white/70">{role === "super-admin" ? "Platform Console" : "Sahyadri Clinic"}</p>
           </div>
         )}
       </div>
@@ -57,7 +56,7 @@ export function DashboardLayout({ role, children }: { role: Role; children: Reac
         </button>
       </div>
 
-      <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
+      <nav className="sidebar-scrollbar min-h-0 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
         {navigations[role].map((item) => {
           if ("type" in item && item.type === "section") {
             return !collapsed ? <p key={item.label} className="px-3 pt-4 pb-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white/45">{item.label}</p> : <div key={item.label} className="mx-3 my-2 border-t border-white/10" />;
@@ -111,49 +110,58 @@ export function DashboardLayout({ role, children }: { role: Role; children: Reac
       )}
 
       <div className={cn("min-h-screen", collapsed ? "lg:pl-[76px]" : "lg:pl-[250px]")}>
-        <header className="sticky top-0 z-20 flex h-[72px] items-center gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur md:px-6">
-          <button aria-label="Open menu" onClick={() => setMobileOpen(true)} className="rounded-lg border border-slate-200 p-2 lg:hidden">
-            <Menu className="h-5 w-5" />
-          </button>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-slate-400">CareRecall AI / {roleLabels[role]}</p>
-            <p className="truncate text-sm font-semibold text-slate-800">{pathname.split("/").filter(Boolean).join(" / ") || "role selection"}</p>
-          </div>
-          <label className="relative hidden w-72 lg:block">
-            <span className="sr-only">Search</span>
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-10 pr-3 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100" placeholder={role === "super-admin" ? "Search clinics, users, activity" : "Search patients, appointments"} />
-          </label>
-          <select aria-label="Switch dashboard role" value={role} onChange={(event) => router.push(roleRoutes[event.target.value as Role])} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
-            <option value="super-admin">Super Admin</option>
-            <option value="admin">Clinic Admin</option>
-            <option value="receptionist">Receptionist</option>
-            <option value="doctor">Doctor</option>
-          </select>
-          <div className="hidden items-center gap-2 rounded-full bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700 md:flex">
-            <Wifi className="h-3.5 w-3.5" />
-            {role === "super-admin" ? "All Systems Operational" : "WhatsApp Connected"}
-          </div>
-          <div className="hidden items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 xl:flex">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            {role === "super-admin" ? "Platform Monitoring" : "Storage Active"}
-          </div>
-          <button aria-label="Open notifications" className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50">
-            <Bell className="h-5 w-5" />
-          </button>
-          <div className="relative">
-            <button aria-label="Open profile menu" onClick={() => setProfileOpen((value) => !value)} className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-800">
-              {names[role].slice(0, 1)}
-            </button>
-            {profileOpen && (
-              <div className="absolute right-0 mt-2 w-56 rounded-lg border border-slate-200 bg-white p-2 text-sm shadow-xl">
-                <Link href="/patients/patient-001" className="block rounded-md px-3 py-2 hover:bg-slate-50">My Profile</Link>
-                <Link href={role === "super-admin" ? "/super-admin/platform-settings" : role === "admin" ? "/admin/settings" : "/doctor/profile"} className="block rounded-md px-3 py-2 hover:bg-slate-50">Settings</Link>
-                <Link href="/" className="block rounded-md px-3 py-2 hover:bg-slate-50">Back to Role Selection</Link>
-              </div>
-            )}
-          </div>
-        </header>
+        <header className="sticky top-0 z-20 flex h-[72px] items-center gap-3 border-b border-slate-200 bg-white/95 px-6 backdrop-blur md:px-6">
+  <button aria-label="Open menu" onClick={() => setMobileOpen(true)} className="rounded-lg border border-slate-200 p-2 lg:hidden">
+    <Menu className="h-5 w-5" />
+  </button>
+
+  <label className="relative hidden w-72 lg:block">
+    <span className="sr-only">Search</span>
+    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+    <input
+      className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+      placeholder={role === "super-admin" ? "Search clinics, users, activity" : "Search patients, appointments"}
+    />
+  </label>
+
+  <select
+    aria-label="Switch dashboard role"
+    value={role}
+    onChange={(event) => router.push(roleRoutes[event.target.value as Role])}
+    className="h-9 min-w-[140px] rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+  >
+    <option value="super-admin">Super Admin</option>
+    <option value="admin">Clinic Admin</option>
+    <option value="receptionist">Receptionist</option>
+    <option value="doctor">Doctor</option>
+  </select>
+
+  <div className="ml-auto flex items-center gap-2">
+    <div className="hidden h-6 w-px bg-slate-200 lg:block" />
+
+    <button aria-label="Open notifications" className="relative rounded-lg border border-slate-200 p-2 text-slate-500 hover:bg-slate-50">
+      <Bell className="h-5 w-5" />
+      <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full border-2 border-white bg-red-500" />
+    </button>
+
+    <div className="relative">
+      <button
+        aria-label="Open profile menu"
+        onClick={() => setProfileOpen((value) => !value)}
+        className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-800"
+      >
+        {names[role].slice(0, 1)}
+      </button>
+      {profileOpen && (
+        <div className="absolute right-0 mt-2 w-56 rounded-lg border border-slate-200 bg-white p-2 text-sm shadow-xl">
+          <Link href="/patients/patient-001" className="block rounded-md px-3 py-2 hover:bg-slate-50">My Profile</Link>
+          <Link href={role === "super-admin" ? "/super-admin/platform-settings" : role === "admin" ? "/admin/settings" : "/doctor/profile"} className="block rounded-md px-3 py-2 hover:bg-slate-50">Settings</Link>
+          <Link href="/" className="block rounded-md px-3 py-2 hover:bg-slate-50">Back to Role Selection</Link>
+        </div>
+      )}
+    </div>
+  </div>
+</header>
         <main className="p-4 md:p-6">{children}</main>
       </div>
     </div>

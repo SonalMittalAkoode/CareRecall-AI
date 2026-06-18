@@ -15,10 +15,7 @@ export function PageTools({ search, onSearch, onAdd }: { search: string; onSearc
           <Filter className="h-4 w-4" />
           Filters
         </button>
-        <button onClick={onAdd} className="btn-primary flex items-center gap-2 px-3 py-2 text-sm">
-          <Plus className="h-4 w-4" />
-          Add
-        </button>
+        
       </div>
     </div>
   );

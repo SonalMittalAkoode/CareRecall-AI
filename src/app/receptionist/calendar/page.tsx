@@ -1,5 +1,5 @@
-import { ListingPage } from "@/components/common/listing-page";
+import { AppointmentCalendar } from "@/components/calendar/appointment-calendar";
 
-export default function Page() {
-  return <ListingPage title="Calendar" description="Daily appointment calendar with room and doctor availability context." dataset="appointments" medical={false} />;
+export default function ReceptionistCalendarPage() {
+  return <AppointmentCalendar role="receptionist" />;
 }
