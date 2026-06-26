@@ -19,18 +19,12 @@ export const platformGrowth = [
 ];
 
 export const platformStats = [
-  { label: "Total Clinics", value: "48", trend: "+12% vs last month", helper: "8 onboarded this quarter" },
-  { label: "Active Clinics", value: "42", trend: "87.5% active", helper: "3 pending approvals" },
-  { label: "Total Doctors", value: "316", trend: "+34 this month", helper: "Across all clinics" },
-  { label: "Total Patients", value: "28,450", trend: "+2,410 this month", helper: "Registered records" },
-  { label: "Today's Appointments", value: "684", trend: "92% confirmed", helper: "All clinic schedules" },
-  { label: "Monthly Consultations", value: "12,840", trend: "+18% month over month", helper: "Completed and in review" },
-  { label: "Active Subscriptions", value: "42", trend: "6 enterprise upgrades", helper: "Paid clinics" },
-  { label: "Trial Clinics", value: "4", trend: "2 expire in 10 days", helper: "Conversion watchlist" },
-  { label: "Storage Used", value: "4.37 TB", trend: "68% of allocation", helper: "Transcripts and documents" },
-  { label: "WhatsApp Messages", value: "86,420", trend: "98.2% delivered", helper: "This month" },
-  { label: "Pending Clinic Approvals", value: "3", trend: "1 high priority", helper: "New registrations" },
-  { label: "Platform Alerts", value: "5", trend: "2 storage warnings", helper: "Needs operations review" },
+  { label: "Total Clinics", value: "48", trend: "+12% vs last month"},
+  { label: "Total Doctors", value: "316", trend: "+34 this month" },
+  { label: "Total Patients", value: "28,450", trend: "+2,410 this month"},
+  { label: "Monthly Consultations", value: "12,840", trend: "+18% month over month"},
+  { label: "Storage Used", value: "4.37 TB", trend: "68% of allocation"},
+  { label: "Pending Clinic Approvals", value: "3", trend: "1 high priority"},
 ];
 
 export const systemHealth = [

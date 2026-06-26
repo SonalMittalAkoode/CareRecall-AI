@@ -34,6 +34,5 @@ export const navigations = {
     { label: "Patients", href: "/doctor/patients", icon: Users },
     { label: "Consultations", href: "/doctor/consultations/consultation-001", icon: Stethoscope },
     { label: "Calendar", href: "/doctor/calendar", icon: Clock },
-    { label: "Notifications", href: "/doctor/notifications", icon: Bell },
   ],
 };

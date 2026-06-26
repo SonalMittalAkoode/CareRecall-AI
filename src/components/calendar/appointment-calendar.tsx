@@ -740,10 +740,10 @@ export function AppointmentCalendar({
                   </div>
 
                   <Link
-                    href={`/patients/${appointment.patientId}`}
+                    href={`/doctor/patients/patient-001`}
                     className="btn-muted mt-4 inline-flex w-full items-center justify-center px-3 py-2 text-sm"
                   >
-                    View patient
+                    View patient fghj
                   </Link>
                 </article>
               ))

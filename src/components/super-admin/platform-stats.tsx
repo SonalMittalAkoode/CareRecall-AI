@@ -3,7 +3,7 @@ import { PlatformStat } from "@/types/platform";
 
 export function PlatformStats({ stats, icons }: { stats: PlatformStat[]; icons: LucideIcon[] }) {
   return (
-    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {stats.map((stat, index) => {
         const Icon = icons[index % icons.length];
         return (
